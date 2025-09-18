@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-clock"></i> ポモドーロタイマー</h1>
+        </header>
+
+        <main class="timer-container">
+            <!-- タイマー表示 -->
+            <div class="timer-display">
+                <div class="timer-circle">
+                    <svg class="progress-ring" width="280" height="280">
+                        <circle class="progress-ring-circle" cx="140" cy="140" r="120"></circle>
+                    </svg>
+                    <div class="timer-content">
+                        <div class="time-display" id="timeDisplay">25:00</div>
+                        <div class="session-type" id="sessionType">作業時間</div>
+                        <div class="session-count">セッション: <span id="sessionCount">1</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- コントロールボタン -->
+            <div class="controls">
+                <button class="btn btn-primary" id="startBtn">
+                    <i class="fas fa-play"></i> 開始
+                </button>
+                <button class="btn btn-secondary" id="pauseBtn" disabled>
+                    <i class="fas fa-pause"></i> 一時停止
+                </button>
+                <button class="btn btn-danger" id="resetBtn">
+                    <i class="fas fa-stop"></i> リセット
+                </button>
+            </div>
+
+            <!-- 設定パネル -->
+            <div class="settings-panel" id="settingsPanel">
+                <h3><i class="fas fa-cog"></i> 設定</h3>
+                <div class="setting-group">
+                    <label for="workTime">作業時間 (分)</label>
+                    <input type="number" id="workTime" min="1" max="60" value="25">
+                </div>
+                <div class="setting-group">
+                    <label for="shortBreak">短い休憩 (分)</label>
+                    <input type="number" id="shortBreak" min="1" max="30" value="5">
+                </div>
+                <div class="setting-group">
+                    <label for="longBreak">長い休憩 (分)</label>
+                    <input type="number" id="longBreak" min="1" max="60" value="15">
+                </div>
+                <div class="setting-group">
+                    <label for="soundEnabled">音声通知</label>
+                    <input type="checkbox" id="soundEnabled" checked>
+                </div>
+            </div>
+
+            <!-- 設定ボタン -->
+            <button class="settings-btn" id="settingsBtn">
+                <i class="fas fa-cog"></i>
+            </button>
+
+            <!-- 統計情報 -->
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="completedSessions">0</div>
+                    <div class="stat-label">完了セッション</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="totalTime">0</div>
+                    <div class="stat-label">総作業時間 (分)</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
